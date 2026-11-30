@@ -2,7 +2,7 @@
 
 This documentation explains the rules, application design, external integrations and testing behind the service.
 
-See [Feature flags](core-patterns/feature-flags.md) for enabling unreleased changes locally and testing their journeys separately.
+See [Feature flags](core-patterns/feature-flags.md) for configuring and testing unreleased changes.
 
 ## What the documentation covers
 

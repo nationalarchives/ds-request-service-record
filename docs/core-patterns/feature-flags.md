@@ -10,7 +10,9 @@ class in `config.py`. For example, using a hypothetical flag:
 
 ```python
 class Features:
-    ENABLE_EXAMPLE_FEATURE: bool = strtobool(os.getenv("ENABLE_EXAMPLE_FEATURE", "False"))
+    ENABLE_EXAMPLE_FEATURE: bool = strtobool(
+        os.getenv("ENABLE_EXAMPLE_FEATURE", "False")
+    )
 ```
 
 `Production` inherits from `Features`; `Staging`, `Develop` and `Test` inherit
