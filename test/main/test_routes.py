@@ -66,7 +66,7 @@ class MainBlueprintTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(f'href="{destination}"', response.text)
 
-    def test_army_officer_order_type_transfer_guidance_feature_flag(self):
+    def test_army_officer_order_type_has_no_transfer_guidance(self):
         prefix = self.app.config["SERVICE_URL_PREFIX"]
         order_type_path = f"{prefix}/your-order-type-british-army-officers/"
         transfer_guidance = (
@@ -76,14 +76,9 @@ class MainBlueprintTestCase(unittest.TestCase):
         )
         self.client.get(f"{prefix}/")
 
-        for enabled in (False, True):
-            with self.subTest(feature_13_enabled=enabled):
-                self.app.config["ENABLE_FEATURE_13"] = enabled
-                response = self.client.get(order_type_path)
-                self.assertEqual(response.status_code, 200)
-                self.assertIn("You are requesting a British Army", response.text)
-                for paragraph in transfer_guidance:
-                    if enabled:
-                        self.assertNotIn(paragraph, response.text)
-                    else:
-                        self.assertIn(paragraph, response.text)
+        response = self.client.get(order_type_path)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("You are requesting a British Army", response.text)
+        self.assertIn("Full record check", response.text)
+        for paragraph in transfer_guidance:
+            self.assertNotIn(paragraph, response.text)
