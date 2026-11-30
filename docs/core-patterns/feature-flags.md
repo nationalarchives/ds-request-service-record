@@ -60,47 +60,12 @@ by default; local opt-in belongs in `.env`, not in committed configuration.
 
 ## Feature 13
 
-`ENABLE_FEATURE_13` changes the destination after the commissioned-officer form
-only when the service person was a British Army Commissioned Officer:
-
-| Flag value        | Next page                                               |
-| ----------------- | ------------------------------------------------------- |
-| `False` (default) | We are unlikely to hold this record yet (Army guidance) |
-| `True`            | We may hold this record                                 |
-
-Other service branches and officer-status answers keep their existing routes.
-When enabled, the flag also hides the Army records-transfer and waiting
-paragraphs on the British Army order-type page. It does not change eligibility,
-order options or prices.
+The British Army Commissioned Officer journey introduced by Feature 13 is now
+the default: users go to "We may hold this record" after the commissioned-officer
+form, and the order-type page no longer shows the transfer and waiting guidance.
+`ENABLE_FEATURE_13` no longer changes this behaviour.
 
 ## Testing
 
-Unit tests set `current_app.config["ENABLE_FEATURE_13"]` explicitly to exercise
-both values, regardless of the developer's local environment.
-
-Keep flag-enabled browser checks in a dedicated spec rather than adding
-conditional expectations to existing specs. For Feature 13, this is
-`test/playwright/state-transitions/feature-13.spec.ts`.
-
-The app and the Playwright runner are separate processes. Both need the flag:
-
-1. Enable it in `.env` and recreate the app as described above.
-2. Run the dedicated spec with the flag passed to Playwright:
-
-```sh
-ENABLE_FEATURE_13=True CI=true npx playwright test test/playwright/state-transitions/feature-13.spec.ts --project=chromium
-```
-
-The spec skips unless the runner receives exactly `ENABLE_FEATURE_13=True`.
-This runner setting only controls whether the tests run; it does not enable
-the feature in Flask. If the tests run but the app still uses the old route,
-check `.env` and recreate the app container.
-
-To return to normal browser testing, set `ENABLE_FEATURE_13=False` in `.env`,
-recreate the app, and run the usual suite without the runner flag.
-
-In CI, `.github/actions/playwright-tests/action.yml` runs the existing suite
-with the default-off app first. Subsequent steps enable the flag, recreate the
-app, and run only the dedicated Feature 13 spec. The existing specs and shared
-helpers do not need flag-dependent expectations (and we definitely don't want
-to be unnecessarily running hundreds of tests twice for a single transition).
+Feature 13 is now the default behaviour, covered by the normal unit and
+Playwright suites; its flag no longer changes the journey or page content.
