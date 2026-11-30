@@ -7,7 +7,7 @@ import {
   continueFromIsServicePersonAlive,
   continueFromJourneyStart,
   continueFromServicePersonDetails,
-  continueFromWeAreUnlikelyToHoldThisRecord,
+  continueFromWeMayHoldThisRecord,
   continueFromWereTheyACommissionedOfficer,
   continueFromWhatWasTheirDateOfBirth,
   continueFromWhichMilitaryBranchDidThePersonServeIn,
@@ -41,13 +41,10 @@ test.describe("Routes to 'Your order summary' pages specific to British Army Com
     await continueFromWereTheyACommissionedOfficer(
       page,
       "Yes",
-      Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY,
-      "unlikely-to-hold--army-officer-records",
+      Paths.WE_MAY_HOLD_THIS_RECORD,
+      "we-may-hold-this-record--generic",
     );
-    await continueFromWeAreUnlikelyToHoldThisRecord(
-      page,
-      Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY,
-    );
+    await continueFromWeMayHoldThisRecord(page);
     await continueFromWhatWasTheirDateOfBirth(
       page,
       "01",

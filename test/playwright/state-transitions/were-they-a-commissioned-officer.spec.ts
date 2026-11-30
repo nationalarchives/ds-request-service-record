@@ -3,6 +3,7 @@ import { Paths } from "../lib/constants";
 import {
   continueFromWhichMilitaryBranchDidThePersonServeIn,
   continueFromWereTheyACommissionedOfficer,
+  continueFromWeMayHoldThisRecord,
   clickBackLink,
 } from "../lib/step-functions";
 
@@ -20,10 +21,9 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
     {
       serviceBranchLabel: "British Army",
       officerLabel: "Yes",
-      nextUrlAfterOfficerSelection:
-        Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY,
-      expectedHeading: /We are unlikely to hold this record/,
-      expectedTemplateIdentifier: "unlikely-to-hold--army-officer-records",
+      nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
+      expectedHeading: /We may hold this record/,
+      expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "British Army",
@@ -133,6 +133,24 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
         });
       },
     );
+  });
+
+  test("Army officers can navigate back from date of birth through 'We may hold this record'", async ({
+    page,
+  }) => {
+    await continueFromWhichMilitaryBranchDidThePersonServeIn(
+      page,
+      "British Army",
+    );
+    await continueFromWereTheyACommissionedOfficer(
+      page,
+      "Yes",
+      Paths.WE_MAY_HOLD_THIS_RECORD,
+      "we-may-hold-this-record--generic",
+    );
+    await continueFromWeMayHoldThisRecord(page);
+    await clickBackLink(page, Paths.WE_MAY_HOLD_THIS_RECORD);
+    await clickBackLink(page, Paths.WERE_THEY_A_COMMISSIONED_OFFICER);
   });
 
   test.describe("when submitted", () => {
