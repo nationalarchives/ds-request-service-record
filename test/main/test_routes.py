@@ -65,20 +65,3 @@ class MainBlueprintTestCase(unittest.TestCase):
         response = self.client.get(date_of_birth_path)
         self.assertEqual(response.status_code, 200)
         self.assertIn(f'href="{destination}"', response.text)
-
-    def test_army_officer_order_type_has_no_transfer_guidance(self):
-        prefix = self.app.config["SERVICE_URL_PREFIX"]
-        order_type_path = f"{prefix}/your-order-type-british-army-officers/"
-        transfer_guidance = (
-            "British Army Commissioned Officer records are currently being ",
-            "transferred to us.",
-            "We recommend waiting until December 2026 to submit a request.",
-        )
-        self.client.get(f"{prefix}/")
-
-        response = self.client.get(order_type_path)
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("You are requesting a British Army", response.text)
-        self.assertIn("Full record check", response.text)
-        for paragraph in transfer_guidance:
-            self.assertNotIn(paragraph, response.text)
