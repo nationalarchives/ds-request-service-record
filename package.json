@@ -10,7 +10,7 @@
     "test:playwright:ui": "npx playwright install && npx playwright test --ui"
   },
   "dependencies": {
-    "@nationalarchives/frontend": "1.4.1"
+    "@nationalarchives/frontend": "1.7.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
