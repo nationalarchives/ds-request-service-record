@@ -35,7 +35,7 @@ def create_app(config_class):
 
     # global session invalidation version
     app.before_request(invalidate_existing_session)
-    
+
     if proxy_depth := app.config["PROXY_DEPTH"]:
         from werkzeug.middleware.proxy_fix import ProxyFix
 
