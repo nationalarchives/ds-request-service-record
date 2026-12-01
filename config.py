@@ -8,7 +8,7 @@ from app.lib.util import strtobool
 
 
 class Features:
-    pass
+    ENABLE_FEATURE_13: bool = strtobool(os.getenv("ENABLE_FEATURE_13", "False"))
 
 
 class Production(Features):
@@ -30,6 +30,8 @@ class Production(Features):
             )
     except Exception:
         current_app.logger.exception("Error reading the version of TNA Frontend")
+
+    PROXY_DEPTH: int = int(os.environ.get("PROXY_DEPTH", "0"))
 
     SECRET_KEY: str = os.environ.get("SECRET_KEY", "")
 
@@ -128,6 +130,8 @@ class Production(Features):
 
 
 class Staging(Production):
+    ENABLE_FEATURE_13: bool = strtobool(os.getenv("ENABLE_FEATURE_13", "True"))
+
     DEBUG: bool = strtobool(os.getenv("DEBUG", "False"))
 
     SENTRY_SAMPLE_RATE: float = float(os.getenv("SENTRY_SAMPLE_RATE", "1"))
