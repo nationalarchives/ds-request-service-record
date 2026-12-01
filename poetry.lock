@@ -1314,14 +1314,14 @@ sqlcipher = ["sqlcipher3_binary"]
 
 [[package]]
 name = "tna-frontend-jinja"
-version = "1.4.0"
+version = "1.7.0"
 description = "TNA Frontend Jinja templates"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "tna_frontend_jinja-1.4.0-py3-none-any.whl", hash = "sha256:1031e4102195fa79a9e52dcc255a46857df9a7c29a3acfe939c2827110c7f495"},
-    {file = "tna_frontend_jinja-1.4.0.tar.gz", hash = "sha256:374058bafd75dbae2aa21c9470505d58dfd57e0ab5f8e98864b231aec577ebe1"},
+    {file = "tna_frontend_jinja-1.7.0-py3-none-any.whl", hash = "sha256:0a8f5c6671eccd608055c310e584f98287986842c13faa97689e5a95d8f7ae91"},
+    {file = "tna_frontend_jinja-1.7.0.tar.gz", hash = "sha256:77690ca1a52f198e519d5481ab259ef2e4429e830661eea94e48f1a092d2e6a2"},
 ]
 
 [package.dependencies]
@@ -1431,4 +1431,4 @@ email = ["email-validator (>=2.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "2caf9571185eeb8bccd8b0cee998152e9617ef732af7abca0532757e02ff4518"
+content-hash = "35af25e6228eed35e034c2bb59b1ef099d5a09deabe04be1215c6cb3ab6389ee"

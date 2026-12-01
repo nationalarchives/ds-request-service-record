@@ -127,6 +127,9 @@ def create_app(config_class):
                 "CONTAINER_IMAGE": app.config.get("CONTAINER_IMAGE"),
                 "BUILD_VERSION": app.config.get("BUILD_VERSION"),
                 "TNA_FRONTEND_VERSION": app.config.get("TNA_FRONTEND_VERSION"),
+                "TNA_FRONTEND_JINJA_VERSION": app.config.get(
+                    "TNA_FRONTEND_JINJA_VERSION"
+                ),
                 "COOKIE_DOMAIN": app.config.get("COOKIE_DOMAIN"),
                 "GA4_ID": app.config.get("GA4_ID"),
             },

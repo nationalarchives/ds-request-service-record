@@ -8,6 +8,7 @@ services:
     environment:
       - ENVIRONMENT_NAME=${ENVIRONMENT_NAME:-localhost}
       - CONFIG=${CONFIG:-config.Develop}
+      - CONTAINER_IMAGE=local
       - BUILD_VERSION=local
       - PROXY_DEPTH=1
       - DEBUG=true
