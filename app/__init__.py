@@ -25,7 +25,7 @@ from app.lib.template_filters import (
     slugify,
 )
 
-from .session_management import invalidate_existing_session
+from .session_management import reset_outdated_session
 
 
 def create_app(config_class):
@@ -34,7 +34,7 @@ def create_app(config_class):
     app.config.from_object(config_class)
 
     # global session invalidation version
-    app.before_request(invalidate_existing_session)
+    app.before_request(reset_outdated_session)
 
     if proxy_depth := app.config["PROXY_DEPTH"]:
         from werkzeug.middleware.proxy_fix import ProxyFix

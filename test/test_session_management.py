@@ -4,7 +4,7 @@ import pytest
 from flask import session, url_for
 
 from app import create_app
-from app.session_management import invalidate_existing_session
+from app.session_management import reset_outdated_session
 
 
 @pytest.fixture
@@ -16,7 +16,7 @@ def test_sets_version_for_session_without_one_and_preserves_existing_data(app):
     with app.test_request_context("/"):
         session["form_data"] = {"some-key": "some-value"}
 
-        result = invalidate_existing_session()
+        result = reset_outdated_session()
 
         assert result is None
         assert (
@@ -33,7 +33,7 @@ def test_preserves_session_when_version_matches(app):
         ]
         session["form_data"] = {"some-key": "some-value"}
 
-        invalidate_existing_session()
+        reset_outdated_session()
 
         assert (
             session["_session_invalidation_version"]
@@ -50,7 +50,7 @@ def test_clears_outdated_session_and_redirects_to_start(app):
         session["form_data"] = {"some-key": "some-value"}
 
         with patch("app.session_management.redirect") as mock_redirect:
-            invalidate_existing_session()
+            reset_outdated_session()
 
         assert session.get("form_data") is None
         assert (
@@ -67,7 +67,7 @@ def test_does_not_change_session_for_excluded_endpoint(app):
         )
         session["form_data"] = {"some-key": "some-value"}
 
-        result = invalidate_existing_session()
+        result = reset_outdated_session()
 
         assert result is None
         assert session["_session_invalidation_version"] == (

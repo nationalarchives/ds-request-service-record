@@ -3,7 +3,7 @@
 from flask import current_app, redirect, request, session, url_for
 
 
-def invalidate_existing_session():
+def reset_outdated_session():
     """Invalidate the existing session and redirect to the start if it belongs to an older journey version."""
 
     excluded_endpoints = {
