@@ -42,7 +42,7 @@ def gov_uk_pay_redirect(id):
             payment_type="dynamics",
             id=id,
             _external=True,
-            _scheme="https",
+            _scheme=current_app.config["GOV_UK_PAY_RETURN_URL_SCHEME"],
         ),
     )
 
