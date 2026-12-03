@@ -106,6 +106,3 @@ The npm scripts in `package.json` include:
 - `test:playwright:ui`
 
 In this project, Playwright is usually run through the existing project tooling rather than as isolated test files.
-
-The British Army Commissioned Officer journey is covered by the normal suite,
-including its route through "We may hold this record" and its Back links.
