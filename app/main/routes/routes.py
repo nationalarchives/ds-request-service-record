@@ -262,28 +262,6 @@ def we_do_not_have_royal_navy_service_records(form, state_machine):
     )
 
 
-@bp.route("/we-are-unlikely-to-hold-army-officer-records/", methods=["GET", "POST"])
-@with_form_prefilled_from_session(WeAreUnlikelyToHoldThisRecord)
-@update_dynamic_back_link_mapping(
-    mappings={
-        MultiPageFormRoutes.WHAT_WAS_THEIR_DATE_OF_BIRTH: MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY,
-        MultiPageFormRoutes.YOUR_CONTACT_DETAILS: MultiPageFormRoutes.YOUR_ORDER_TYPE_BRITISH_ARMY_OFFICER,
-        MultiPageFormRoutes.ARE_YOU_SURE_YOU_WANT_TO_CANCEL: MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY,
-    }
-)
-@with_state_machine
-def we_are_unlikely_to_hold_officer_records__army(form, state_machine):
-    if form.validate_on_submit():
-        state_machine.continue_from_we_are_unlikely_to_hold_officer_records_form(form)
-        return redirect(url_for(state_machine.route_for_current_state))
-    return render_template(
-        "main/we-are-unlikely-to-hold-army-officer-records.html",
-        content=load_content(),
-        form=form,
-        mod_service_link=ExternalLinks.MOD_SERVICE_DECEASED_SERVICEPERSON,
-    )
-
-
 @bp.route(
     "/we-are-unlikely-to-hold-royal-air-force-officer-records/", methods=["GET", "POST"]
 )
