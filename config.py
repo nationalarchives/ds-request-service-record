@@ -139,10 +139,6 @@ class Staging(Production):
 
     CACHE_DEFAULT_TIMEOUT: int = int(os.environ.get("CACHE_DEFAULT_TIMEOUT", "60"))
 
-    GOV_UK_PAY_RETURN_URL_SCHEME: str = os.getenv(
-        "GOV_UK_PAY_RETURN_URL_SCHEME", "https"
-    )
-
 
 class Develop(Production):
     DEBUG: bool = strtobool(os.getenv("DEBUG", "False"))
