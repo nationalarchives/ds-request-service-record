@@ -86,6 +86,7 @@ class Production(Features):
 
     GOV_UK_PAY_API_KEY: str = os.environ.get("GOV_UK_PAY_API_KEY", "")
     GOV_UK_PAY_API_URL: str = os.environ.get("GOV_UK_PAY_API_URL", "")
+    GOV_UK_PAY_RETURN_URL_SCHEME: str = "https"
 
     SQLALCHEMY_DATABASE_URI: str = os.environ.get("SQLALCHEMY_DATABASE_URI", "")
     SQLALCHEMY_TRACK_MODIFICATIONS: bool = strtobool(
@@ -163,6 +164,10 @@ class Develop(Production):
 
     SESSION_COOKIE_SECURE: bool = strtobool(os.getenv("SESSION_COOKIE_SECURE", "True"))
 
+    GOV_UK_PAY_RETURN_URL_SCHEME: str = os.getenv(
+        "GOV_UK_PAY_RETURN_URL_SCHEME", "https"
+    )
+
 
 class Test(Production):
     ENVIRONMENT_NAME = "test"
@@ -181,7 +186,7 @@ class Test(Production):
     CACHE_DEFAULT_TIMEOUT: int = 1
 
     FORCE_HTTPS: bool = False
-    PREFERRED_URL_SCHEME: str = "http"
+    GOV_UK_PAY_RETURN_URL_SCHEME: str = "http"
 
     COUNTRY_API_URL: str = "http://mock-record-copying-service-api:8080/GetCountry"
     DELIVERY_FEE_API_URL: str = (
