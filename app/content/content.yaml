@@ -277,21 +277,6 @@ pages:
       - |
         We anticipate holding most Royal Air Force Commissioned Officer records by February 2027.
     call_to_action: Request from the Ministry of Defence
-  we_are_unlikely_to_hold_officer_records__army:
-    heading: We are unlikely to hold this record yet
-    initial_paragraphs:
-      - |
-        British Army Commissioned Officer records are currently being transferred to us. We may not have the record you are looking for yet or are still processing it.
-      - |
-        We recommend waiting until December 2026 to submit a request. By then, we will have received and processed most of these records and will be in a better position to search for it.
-      - "We do, however, hold records for:"
-    list:
-      - Grenadier Guards
-      - Welsh Guards
-    subsequent_paragraphs:
-      - Continue if the record you are looking for is contained in this list.
-      - These records can only be requested from us using a Full record check, our Standard option is not available.
-    call_to_action: Cancel this request
   we_do_not_have_records_for_people_born_after:
     heading: We do not have records for people born after 1939
     paragraphs:
@@ -404,12 +389,6 @@ pages:
     paragraphs:
       - |
         You are requesting a British Army Commissioned Officer record. These can only be requested with a Full record check, our Standard option is not available.
-    feature_13_disabled_paragraphs:
-      - |
-        British Army Commissioned Officer records are currently being transferred to us. We may not have the record you are looking for yet or are still processing it.
-      - |
-        We recommend waiting until December 2026 to submit a request. By then, we will have received and processed most of these records and will be in a better position 
-        to search for it.
     full_record_check:
       heading: Full record check
       paragraphs:
