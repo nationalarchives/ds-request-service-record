@@ -104,7 +104,7 @@ def _create_new_payment(form_data: dict, record_hash: str) -> str:
             payment_type="service_record",
             id=unique_id,
             _external=True,
-            _scheme="https",
+            _scheme=current_app.config["GOV_UK_PAY_RETURN_URL_SCHEME"],
         ),
     )
 
