@@ -64,11 +64,9 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
     {
       serviceBranchLabel: "Other",
       officerLabel: "Yes",
-      nextUrlAfterOfficerSelection:
-        Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-      expectedHeading: /We are unlikely to hold this record/,
-      expectedTemplateIdentifier:
-        "we-are-unlikely-to-hold-this-record--generic",
+      nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
+      expectedHeading: /We may hold this record/,
+      expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "Other",
@@ -87,11 +85,9 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
     {
       serviceBranchLabel: "I do not know",
       officerLabel: "Yes",
-      nextUrlAfterOfficerSelection:
-        Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-      expectedHeading: /We are unlikely to hold this record/,
-      expectedTemplateIdentifier:
-        "we-are-unlikely-to-hold-this-record--generic",
+      nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
+      expectedHeading: /We may hold this record/,
+      expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "I do not know",
