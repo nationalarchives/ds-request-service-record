@@ -10,7 +10,7 @@ import {
   continueFromProvideAProofOfDeath,
   continueFromServicePersonDetails,
   continueFromUploadAProofOfDeath,
-  continueFromWeAreUnlikelyToHoldThisRecord,
+  continueFromWeMayHoldThisRecord,
   continueFromWereTheyACommissionedOfficer,
   continueFromWhatWasTheirDateOfBirth,
   continueFromWhichMilitaryBranchDidThePersonServeIn,
@@ -50,14 +50,11 @@ test.describe("the 'Your order type for officers where service branch is 'other'
     await continueFromWereTheyACommissionedOfficer(
       page,
       person.wasOfficer,
-      Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-      "we-are-unlikely-to-hold-this-record--generic",
+      Paths.WE_MAY_HOLD_THIS_RECORD,
+      "we-may-hold-this-record--generic",
     );
 
-    await continueFromWeAreUnlikelyToHoldThisRecord(
-      page,
-      Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-    );
+    await continueFromWeMayHoldThisRecord(page, Paths.WE_MAY_HOLD_THIS_RECORD);
 
     await continueFromWhatWasTheirDateOfBirth(
       page,

@@ -225,8 +225,8 @@ def test_continue_from_we_are_unlikely_to_locate_this_record():
         (
             "OTHER",
             "yes",
-            "we_are_unlikely_to_hold_officer_records__generic_page",
-            MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC.value,
+            "we_may_hold_this_record_page",
+            MultiPageFormRoutes.WE_MAY_HOLD_THIS_RECORD.value,
         ),
         (
             "OTHER",
@@ -243,8 +243,8 @@ def test_continue_from_we_are_unlikely_to_locate_this_record():
         (
             "UNKNOWN",
             "yes",
-            "we_are_unlikely_to_hold_officer_records__generic_page",
-            MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC.value,
+            "we_may_hold_this_record_page",
+            MultiPageFormRoutes.WE_MAY_HOLD_THIS_RECORD.value,
         ),
         (
             "UNKNOWN",
