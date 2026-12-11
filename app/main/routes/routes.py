@@ -284,29 +284,6 @@ def we_are_unlikely_to_hold_officer_records__raf(form, state_machine):
     )
 
 
-@bp.route(
-    "/we-are-unlikely-to-hold-officer-records-for-this-branch/", methods=["GET", "POST"]
-)
-@update_dynamic_back_link_mapping(
-    mappings={
-        MultiPageFormRoutes.WHAT_WAS_THEIR_DATE_OF_BIRTH: MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-        MultiPageFormRoutes.YOUR_CONTACT_DETAILS: MultiPageFormRoutes.YOUR_ORDER_TYPE_OTHER_AND_DONT_KNOW_OFFICER,
-    }
-)
-@with_form_prefilled_from_session(WeAreUnlikelyToHoldThisRecord)
-@with_state_machine
-def we_are_unlikely_to_hold_officer_records__generic(form, state_machine):
-    if form.validate_on_submit():
-        state_machine.continue_from_we_are_unlikely_to_hold_officer_records_form(form)
-        return redirect(url_for(state_machine.route_for_current_state))
-    return render_template(
-        "main/we-are-unlikely-to-hold-officer-records-for-this-branch.html",
-        content=load_content(),
-        form=form,
-        mod_service_link=ExternalLinks.MOD_SERVICE_DECEASED_SERVICEPERSON,
-    )
-
-
 @bp.route("/we-are-unlikely-to-locate-this-record/", methods=["GET", "POST"])
 @update_dynamic_back_link_mapping(
     mappings={
