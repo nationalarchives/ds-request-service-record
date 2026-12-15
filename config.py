@@ -184,7 +184,6 @@ class Test(Production):
     CACHE_DEFAULT_TIMEOUT: int = 1
 
     FORCE_HTTPS: bool = False
-    GOV_UK_PAY_RETURN_URL_SCHEME: str = "http"
 
     COUNTRY_API_URL: str = "http://mock-record-copying-service-api:8080/GetCountry"
     DELIVERY_FEE_API_URL: str = (
