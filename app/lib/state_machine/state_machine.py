@@ -108,10 +108,6 @@ class RoutingStateMachine(StateMachine):
         enter="entering_we_do_not_have_royal_navy_service_records_form", final=True
     )
 
-    we_are_unlikely_to_hold_officer_records__army_page = State(
-        enter="entering_we_are_unlikely_to_hold_officer_records__army_page", final=True
-    )
-
     we_are_unlikely_to_hold_officer_records__raf_page = State(
         enter="entering_we_are_unlikely_to_hold_officer_records__raf_page", final=True
     )
@@ -262,7 +258,7 @@ class RoutingStateMachine(StateMachine):
         initial.to(we_may_hold_this_record_page, unless="was_officer")
         | initial.to(
             we_may_hold_this_record_page,
-            cond="was_officer and service_branch_is_army and feature_13_enabled",
+            cond="was_officer and service_branch_is_army",
         )
         | initial.to(
             we_are_unlikely_to_hold_officer_records__raf_page,
@@ -275,11 +271,6 @@ class RoutingStateMachine(StateMachine):
         | initial.to(
             we_are_unlikely_to_hold_officer_records__generic_page,
             cond="was_officer and service_branch_is_unknown",
-        )
-        | initial.to(
-            we_are_unlikely_to_hold_officer_records__army_page,
-            cond="was_officer and service_branch_is_army",
-            unless="feature_13_enabled",
         )
     )
 
@@ -453,11 +444,6 @@ class RoutingStateMachine(StateMachine):
             MultiPageFormRoutes.WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS.value
         )
 
-    def entering_we_are_unlikely_to_hold_officer_records__army_page(self):
-        self.route_for_current_state = (
-            MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY.value
-        )
-
     def entering_we_are_unlikely_to_hold_officer_records__raf_page(self):
         self.route_for_current_state = (
             MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF.value
@@ -580,9 +566,6 @@ class RoutingStateMachine(StateMachine):
     def likely_unfindable(self, form):
         """Condition method to determine if we may be unable to find the record."""
         return self.get_form_field_data(form, "service_branch") in ["HOME_GUARD"]
-
-    def feature_13_enabled(self):
-        return current_app.config["ENABLE_FEATURE_13"]
 
     def was_officer(self, form):
         """Condition method to determine if the service person was an officer."""

@@ -23,9 +23,6 @@ class MultiPageFormRoutes(Enum):
     WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS = (
         "main.we_do_not_have_royal_navy_service_records"
     )
-    WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY = (
-        "main.we_are_unlikely_to_hold_officer_records__army"
-    )
     WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF = (
         "main.we_are_unlikely_to_hold_officer_records__raf"
     )

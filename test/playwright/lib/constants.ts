@@ -26,7 +26,6 @@ export const Paths = {
   WE_DO_NOT_HAVE_RECORDS_FOR_PEOPLE_BORN_AFTER: `${basePath}/we-do-not-have-records-for-people-born-after/`,
   WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF: `${basePath}/we-are-unlikely-to-hold-royal-air-force-officer-records/`,
   WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC: `${basePath}/we-are-unlikely-to-hold-officer-records-for-this-branch/`,
-  WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY: `${basePath}/we-are-unlikely-to-hold-army-officer-records/`,
   WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS: `${basePath}/we-do-not-have-royal-navy-service-branch-records/`,
   WE_ARE_UNLIKELY_TO_LOCATE_THIS_RECORD: `${basePath}/we-are-unlikely-to-locate-this-record/`,
   WE_MAY_HOLD_THIS_RECORD: `${basePath}/we-may-hold-this-record/`,

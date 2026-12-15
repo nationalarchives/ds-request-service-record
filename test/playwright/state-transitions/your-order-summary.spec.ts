@@ -181,9 +181,8 @@ test.describe("'Change order' availability rules on 'Your order summary'", () =>
       description: "when the service person was an officer in a non-RAF branch",
       serviceBranch: "British Army",
       wasOfficer: "Yes",
-      nextUrlAfterOfficerSelection:
-        Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__ARMY,
-      expectedTemplateIdentifier: "unlikely-to-hold--army-officer-records",
+      nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
+      expectedTemplateIdentifier: "we-may-hold-this-record--generic",
       isChangeOrderAvailable: false,
     },
     {
