@@ -20,7 +20,7 @@
     "@nationalarchives/eslint-config": "^0.2.0",
     "@playwright/test": "^1.54.1",
     "babel-loader": "^10.0.0",
-    "html-validate": "^10.1.1",
+    "html-validate": "^11.28.0",
     "sass": "^1.69.4",
     "terser-webpack-plugin": "^5.3.10",
     "webpack": "^5.88.2",
