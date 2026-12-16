@@ -26,9 +26,6 @@ class MultiPageFormRoutes(Enum):
     WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF = (
         "main.we_are_unlikely_to_hold_officer_records__raf"
     )
-    WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC = (
-        "main.we_are_unlikely_to_hold_officer_records__generic"
-    )
     WE_ARE_UNLIKELY_TO_LOCATE_THIS_RECORD = "main.we_are_unlikely_to_locate_this_record"
     WE_MAY_HOLD_THIS_RECORD = "main.we_may_hold_this_record"
     WHAT_WAS_THEIR_DATE_OF_BIRTH = "main.what_was_their_date_of_birth"

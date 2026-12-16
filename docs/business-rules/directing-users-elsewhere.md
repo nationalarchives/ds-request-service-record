@@ -12,15 +12,12 @@ if they choose to
 
 The conditions and messages below reflect the default journey.
 
-| Condition                                       | Message or page shown                                                |
-| ----------------------------------------------- | -------------------------------------------------------------------- |
-| Service person is alive                         | Subject Access Request                                               |
-| Royal Navy (including Royal Marines)            | We do not hold this record                                           |
-| Home Guard                                      | We are unlikely to be able to locate this record                     |
-| British Army and commissioned officer           | We may hold this record                                              |
-| Royal Air Force and commissioned officer        | We are unlikely to hold this record yet (with RAF specific guidance) |
-| Other service branch and commissioned officer   | We are unlikely to hold this record yet (with generic guidance)      |
-| Unknown service branch and commissioned officer | We are unlikely to hold this record yet (with generic guidance)      |
-| Born after 1939                                 | We do not have records for people born after 1939                    |
+| Condition                                | Message or page shown                                                |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| Service person is alive                  | Subject Access Request                                               |
+| Royal Navy (including Royal Marines)     | We do not hold this record                                           |
+| Home Guard                               | We are unlikely to be able to locate this record                     |
+| Royal Air Force and commissioned officer | We are unlikely to hold this record yet (with RAF specific guidance) |
+| Born after 1939                          | We do not have records for people born after 1939                    |
 
 The birth-year check is described in [Birth years covered](birth-years-covered.md).
