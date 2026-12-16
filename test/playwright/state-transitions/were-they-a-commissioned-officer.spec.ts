@@ -22,21 +22,18 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
       serviceBranchLabel: "British Army",
       officerLabel: "Yes",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "British Army",
       officerLabel: "No",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "British Army",
       officerLabel: "I do not know",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
@@ -44,67 +41,54 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
       officerLabel: "Yes",
       nextUrlAfterOfficerSelection:
         Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF,
-      expectedHeading: /We are unlikely to hold this record/,
       expectedTemplateIdentifier: "unlikely-to-hold--raf-officer-records",
     },
     {
       serviceBranchLabel: "Royal Air Force",
       officerLabel: "No",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "Royal Air Force",
       officerLabel: "I do not know",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "Other",
       officerLabel: "Yes",
-      nextUrlAfterOfficerSelection:
-        Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-      expectedHeading: /We are unlikely to hold this record/,
-      expectedTemplateIdentifier:
-        "we-are-unlikely-to-hold-this-record--generic",
+      nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
+      expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "Other",
       officerLabel: "No",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "Other",
       officerLabel: "I do not know",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "I do not know",
       officerLabel: "Yes",
-      nextUrlAfterOfficerSelection:
-        Paths.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC,
-      expectedHeading: /We are unlikely to hold this record/,
-      expectedTemplateIdentifier:
-        "we-are-unlikely-to-hold-this-record--generic",
+      nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
+      expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "I do not know",
       officerLabel: "No",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
     {
       serviceBranchLabel: "I do not know",
       officerLabel: "I do not know",
       nextUrlAfterOfficerSelection: Paths.WE_MAY_HOLD_THIS_RECORD,
-      expectedHeading: /We may hold this record/,
       expectedTemplateIdentifier: "we-may-hold-this-record--generic",
     },
   ];
@@ -130,6 +114,7 @@ test.describe("combinations of 'Which military branch' and 'Were they an officer
             nextUrlAfterOfficerSelection,
             expectedTemplateIdentifier,
           );
+          await clickBackLink(page, Paths.WERE_THEY_A_COMMISSIONED_OFFICER);
         });
       },
     );

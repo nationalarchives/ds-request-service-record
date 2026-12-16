@@ -112,11 +112,6 @@ class RoutingStateMachine(StateMachine):
         enter="entering_we_are_unlikely_to_hold_officer_records__raf_page", final=True
     )
 
-    we_are_unlikely_to_hold_officer_records__generic_page = State(
-        enter="entering_we_are_unlikely_to_hold_officer_records__generic_page",
-        final=True,
-    )
-
     we_are_unlikely_to_locate_this_record_form = State(
         enter="entering_we_are_unlikely_to_locate_this_record_form", final=True
     )
@@ -258,19 +253,11 @@ class RoutingStateMachine(StateMachine):
         initial.to(we_may_hold_this_record_page, unless="was_officer")
         | initial.to(
             we_may_hold_this_record_page,
-            cond="was_officer and service_branch_is_army",
+            cond="was_officer and (service_branch_is_army or service_branch_is_other or service_branch_is_unknown)",
         )
         | initial.to(
             we_are_unlikely_to_hold_officer_records__raf_page,
             cond="was_officer and service_branch_is_raf",
-        )
-        | initial.to(
-            we_are_unlikely_to_hold_officer_records__generic_page,
-            cond="was_officer and service_branch_is_other",
-        )
-        | initial.to(
-            we_are_unlikely_to_hold_officer_records__generic_page,
-            cond="was_officer and service_branch_is_unknown",
         )
     )
 
@@ -447,11 +434,6 @@ class RoutingStateMachine(StateMachine):
     def entering_we_are_unlikely_to_hold_officer_records__raf_page(self):
         self.route_for_current_state = (
             MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF.value
-        )
-
-    def entering_we_are_unlikely_to_hold_officer_records__generic_page(self):
-        self.route_for_current_state = (
-            MultiPageFormRoutes.WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__GENERIC.value
         )
 
     def entering_we_are_unlikely_to_locate_this_record_form(self):
