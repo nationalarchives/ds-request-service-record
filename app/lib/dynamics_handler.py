@@ -142,7 +142,7 @@ def send_payment_to_mod_copying_app(payment: DynamicsPayment) -> bool:
     except requests.RequestException as e:
         # log the exception and response body, if available
         current_app.logger.error(
-            f"Error sending payment to MOD Copying app for payment {payment.id}: {e}:  {e.response.text if e.response else 'No response'}"
+            f"Error sending payment to MOD Copying app for payment {payment.id}: {e}:  {e.response.text if e.response is not None else 'No response'}"
         )
         return False
 
