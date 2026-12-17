@@ -332,3 +332,59 @@ def test_send_payment_to_mod_copying_app_returns_false_on_error(mock_post, conte
 
     # Verify it returns False on error
     assert send_payment_to_mod_copying_app(payment) is False
+
+
+@patch("app.lib.dynamics_handler.requests.post")
+def test_send_payment_to_mod_copying_app_logs_connection_error(mock_post, context):
+    mock_post.side_effect = requests.ConnectionError(
+        "Failed to establish a new connection"
+    )
+    payment = DynamicsPayment(
+        id="test-payment-id",
+        case_number="CASE123",
+        reference="PAY-REF-456",
+        provider_id="gov-uk-pay-id-789",
+        total_amount=15000,
+        net_amount=12000,
+        delivery_amount=3000,
+        payee_email="test@example.com",
+        payment_date=datetime(2024, 3, 15, 14, 30, 0, tzinfo=UTC),
+    )
+
+    with patch("app.lib.dynamics_handler.current_app.logger.error") as mock_log_error:
+        assert send_payment_to_mod_copying_app(payment) is False
+
+    mock_log_error.assert_called_once_with(
+        "Error sending payment to MOD Copying app for payment test-payment-id: "
+        "Failed to establish a new connection:  No response"
+    )
+
+
+@patch("app.lib.dynamics_handler.requests.post")
+def test_send_payment_to_mod_copying_app_logs_http_error_response(mock_post, context):
+    response = requests.Response()
+    response.status_code = 500
+    response.reason = "Internal Server Error"
+    response.url = "http://Mod/payment"
+    response._content = b'{"Message":"An error has occurred."}'
+    mock_post.return_value = response
+    payment = DynamicsPayment(
+        id="test-payment-id",
+        case_number="CASE123",
+        reference="PAY-REF-456",
+        provider_id="gov-uk-pay-id-789",
+        total_amount=15000,
+        net_amount=12000,
+        delivery_amount=3000,
+        payee_email="test@example.com",
+        payment_date=datetime(2024, 3, 15, 14, 30, 0, tzinfo=UTC),
+    )
+
+    with patch("app.lib.dynamics_handler.current_app.logger.error") as mock_log_error:
+        assert send_payment_to_mod_copying_app(payment) is False
+
+    mock_log_error.assert_called_once_with(
+        "Error sending payment to MOD Copying app for payment test-payment-id: "
+        "500 Server Error: Internal Server Error for url: http://Mod/payment:  "
+        '{"Message":"An error has occurred."}'
+    )
