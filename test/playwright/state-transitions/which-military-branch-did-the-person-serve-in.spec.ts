@@ -13,7 +13,7 @@ test.describe("the service branch form", () => {
     },
     {
       branchLabel: "Royal Navy (including Royal Marines)",
-      nextUrl: Paths.WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS,
+      nextUrl: Paths.WE_ARE_GETTING_THESE_RECORDS_READY,
     },
     {
       branchLabel: "Royal Air Force",

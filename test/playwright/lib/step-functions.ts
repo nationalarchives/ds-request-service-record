@@ -141,9 +141,11 @@ export async function continueFromWhichMilitaryBranchDidThePersonServeIn(
   }
 }
 
-export async function continueFromWeDoNotHaveRoyalNavyServiceRecords(page) {
-  await expect(page).toHaveURL(Paths.WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS);
-  await expect(page.locator("h1")).toHaveText(/We do not hold this record/);
+export async function continueFromWeAreGettingTheseRecordsReady(page) {
+  await expect(page).toHaveURL(Paths.WE_ARE_GETTING_THESE_RECORDS_READY);
+  await expect(page.locator("h1")).toHaveText(
+    /We are getting these records ready/,
+  );
   await clickCancelThisRequest(page, "button");
 }
 

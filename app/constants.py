@@ -20,9 +20,7 @@ class MultiPageFormRoutes(Enum):
         "main.only_living_subjects_can_request_their_record"
     )
     WERE_THEY_A_COMMISSIONED_OFFICER_FORM = "main.were_they_a_commissioned_officer"
-    WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS = (
-        "main.we_do_not_have_royal_navy_service_records"
-    )
+    WE_ARE_GETTING_THESE_RECORDS_READY = "main.we_are_getting_these_records_ready"
     WE_ARE_UNLIKELY_TO_HOLD_OFFICER_RECORDS__RAF = (
         "main.we_are_unlikely_to_hold_officer_records__raf"
     )
