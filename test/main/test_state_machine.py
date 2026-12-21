@@ -129,8 +129,8 @@ def test_continue_from_service_person_alive_form_routes_by_condition(
         ),
         (
             "ROYAL_NAVY",
-            "we_do_not_have_royal_navy_service_records_form",
-            MultiPageFormRoutes.WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS.value,
+            "we_are_getting_these_records_ready_form",
+            MultiPageFormRoutes.WE_ARE_GETTING_THESE_RECORDS_READY.value,
         ),
         (
             "HOME_GUARD",
@@ -163,9 +163,9 @@ def test_continue_from_service_branch_form_routes_by_condition(
     assert sm.route_for_current_state == expected_route
 
 
-def test_continue_from_we_do_not_have_royal_navy_service_records():
+def test_continue_from_we_are_getting_these_records_ready():
     sm = RoutingStateMachine()
-    sm.continue_from_we_do_not_have_royal_navy_service_records_form()
+    sm.continue_from_we_are_getting_these_records_ready_form()
     assert sm.current_state.id == "are_you_sure_you_want_to_cancel_form"
     assert (
         sm.route_for_current_state
