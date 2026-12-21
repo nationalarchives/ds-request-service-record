@@ -36,7 +36,9 @@ class MainBlueprintTestCase(unittest.TestCase):
             '<h1 class="tna-heading-xl">Request a military service record</h1>', rv.text
         )
 
-    def test_homepage_security_policy_allows_form_submissions_and_payment_redirects(self):
+    def test_homepage_security_policy_allows_form_submissions_and_payment_redirects(
+        self,
+    ):
         response = self.client.get(f"{self.app.config['SERVICE_URL_PREFIX']}/")
         directives = {
             parts[0]: parts[1:]
