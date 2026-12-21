@@ -130,18 +130,19 @@ def send_payment_to_mod_copying_app(payment: DynamicsPayment) -> bool:
         "Date": payment.payment_date.strftime("%Y-%m-%d %H:%M:%S"),
     }
 
-    response = requests.post(
-        current_app.config["MOD_COPYING_API_URL"],
-        json=payload,
-        headers={"Content-Type": "application/json"},
-    )
-
     try:
+        # catch both connection-level errors and HTTP response errors
+        response = requests.post(
+            current_app.config["MOD_COPYING_API_URL"],
+            json=payload,
+            headers={"Content-Type": "application/json"},
+        )
         response.raise_for_status()
         return True
     except requests.RequestException as e:
+        # log the exception and response body, if available
         current_app.logger.error(
-            f"Error sending payment to MOD Copying app for payment {payment.id}: {e}: {response.text}"
+            f"Error sending payment to MOD Copying app for payment {payment.id}: {e}:  {e.response.text if e.response is not None else 'No response'}"
         )
         return False
 
