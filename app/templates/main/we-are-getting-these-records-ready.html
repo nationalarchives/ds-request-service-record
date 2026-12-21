@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{%- from 'macros/researchInvitation.html' import researchInvitation -%}
+
+{%- set pageTitle = content.pages.we_are_getting_these_records_ready.heading | prepare_page_title -%}
+
+{% block beforeContent %}
+  {{ backLink(url_for('main.service_branch_form')) }}
+{% endblock beforeContent %}
+
+{% block content %}
+  <div class="tna-section tna-!--padding-top-s">
+    <div class="tna-container">
+      <div
+        class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">
+        <h1
+          class="tna-heading-xl tna-!--margin-top-m">{{ content.pages.we_are_getting_these_records_ready.heading }}</h1>
+        {% for paragraph in content.pages.we_are_getting_these_records_ready.paragraphs %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+        <form action="{{ url_for('main.we_are_getting_these_records_ready') }}" method="post" novalidate>
+          {{ form.csrf_token }}
+          <div class="tna-button-group">
+            {{ form.submit() }}
+          </div>
+        </form>
+        {{ researchInvitation(
+          content.pages.we_are_getting_these_records_ready.invitation_to_participate_in_research.heading,
+          invitation_to_participate_in_research_link,
+          content.pages.we_are_getting_these_records_ready.invitation_to_participate_in_research.body) }}
+      </div>
+    </div>
+  </div>
+{% endblock content %}
