@@ -241,23 +241,22 @@ def were_they_a_commissioned_officer(form, state_machine):
     )
 
 
-@bp.route("/we-do-not-have-royal-navy-service-branch-records/", methods=["GET", "POST"])
+@bp.route("/we-are-getting-these-records-ready/", methods=["GET", "POST"])
 @with_form_prefilled_from_session(CancelThisRequest)
 @update_dynamic_back_link_mapping(
     mappings={
-        MultiPageFormRoutes.ARE_YOU_SURE_YOU_WANT_TO_CANCEL: MultiPageFormRoutes.WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS,
+        MultiPageFormRoutes.ARE_YOU_SURE_YOU_WANT_TO_CANCEL: MultiPageFormRoutes.WE_ARE_GETTING_THESE_RECORDS_READY,
     }
 )
 @with_state_machine
-def we_do_not_have_royal_navy_service_records(form, state_machine):
+def we_are_getting_these_records_ready(form, state_machine):
     if form.validate_on_submit():
-        state_machine.continue_from_we_do_not_have_royal_navy_service_records_form(form)
+        state_machine.continue_from_we_are_getting_these_records_ready_form(form)
         return redirect(url_for(state_machine.route_for_current_state))
     return render_template(
-        "main/we-do-not-have-royal-navy-service-branch-records.html",
+        "main/we-are-getting-these-records-ready.html",
         form=form,
         content=load_content(),
-        mod_service_link=ExternalLinks.MOD_SERVICE_DECEASED_SERVICEPERSON,
         invitation_to_participate_in_research_link=ExternalLinks.ROYAL_NAVY_ENDPOINT_SURVEY,
     )
 
