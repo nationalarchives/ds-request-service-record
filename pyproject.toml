@@ -1,30 +1,23 @@
 [tool.poetry]
-name = "tna-flask-application"
-version = "0.1.0"
-description = ""
-authors = ["Andrew Hosgood <andrew.hosgood@nationalarchives.gov.uk>"]
-readme = "README.md"
-packages = [{include = "app"}]
+package-mode = false
 
 [tool.poetry.dependencies]
-python = "^3.13"
+python = "^3.15"
 flask = "^3.1.0"
 requests = "^2.31.0"
 flask-caching = "^2.1.0"
-tna-frontend-jinja = "1.7.0"
-pyyaml = "^6.0.2"
+tna-frontend-jinja = "1.9.0"
+pyyaml = "^6.0.4"
 flask-wtf = "^1.2.2"
-deepmerge = "^2.0"
-email-validator = "^2.2.0"
 flask-sqlalchemy = "^3.1"
 psycopg = {extras = ["binary"], version = "^3.3.6"}
 flask-session = "^0.8"
-redis = "^6.4"
+redis = "^8.2.0"
 python-statemachine = "^2.5.0"
-boto3 = "^1.40"
-sentry-sdk = {extras = ["flask"], version = "^2.41.0"}
+boto3 = "^1.44"
+sentry-sdk = "^3.1.0"
 markupsafe = "^3.0.3"
-tna-utilities = {extras = ["flask"], version = "^1.4.0"}
+tna-utilities = {extras = ["flask"], version = "^1.11.1"}
 
 [tool.poetry.group.dev]
 optional = true
@@ -32,13 +25,6 @@ optional = true
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.1.1,<10.0.0"
 requests-mock = "^1.12.1"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.black]
-include = '\.pyi?$'
 
 [tool.pytest.ini_options]
 testpaths = [
