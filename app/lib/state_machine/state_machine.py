@@ -104,8 +104,8 @@ class RoutingStateMachine(StateMachine):
         enter="entering_were_they_a_commissioned_officer_form", final=True
     )
 
-    we_do_not_have_royal_navy_service_records_form = State(
-        enter="entering_we_do_not_have_royal_navy_service_records_form", final=True
+    we_are_getting_these_records_ready_form = State(
+        enter="entering_we_are_getting_these_records_ready_form", final=True
     )
 
     we_are_unlikely_to_hold_officer_records__raf_page = State(
@@ -241,9 +241,7 @@ class RoutingStateMachine(StateMachine):
             were_they_a_commissioned_officer_form,
             unless="is_royal_navy or likely_unfindable",
         )
-        | initial.to(
-            we_do_not_have_royal_navy_service_records_form, cond="is_royal_navy"
-        )
+        | initial.to(we_are_getting_these_records_ready_form, cond="is_royal_navy")
         | initial.to(
             we_are_unlikely_to_locate_this_record_form, cond="likely_unfindable"
         )
@@ -261,7 +259,7 @@ class RoutingStateMachine(StateMachine):
         )
     )
 
-    continue_from_we_do_not_have_royal_navy_service_records_form = initial.to(
+    continue_from_we_are_getting_these_records_ready_form = initial.to(
         are_you_sure_you_want_to_cancel_form
     )
 
@@ -426,9 +424,9 @@ class RoutingStateMachine(StateMachine):
             MultiPageFormRoutes.WERE_THEY_A_COMMISSIONED_OFFICER_FORM.value
         )
 
-    def entering_we_do_not_have_royal_navy_service_records_form(self):
+    def entering_we_are_getting_these_records_ready_form(self):
         self.route_for_current_state = (
-            MultiPageFormRoutes.WE_DO_NOT_HAVE_ROYAL_NAVY_SERVICE_RECORDS.value
+            MultiPageFormRoutes.WE_ARE_GETTING_THESE_RECORDS_READY.value
         )
 
     def entering_we_are_unlikely_to_hold_officer_records__raf_page(self):
