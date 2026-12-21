@@ -57,7 +57,6 @@ def create_app(config_class):
             ),
             sample_rate=app.config.get("SENTRY_SAMPLE_RATE"),
             traces_sample_rate=app.config.get("SENTRY_SAMPLE_RATE"),
-            profiles_sample_rate=app.config.get("SENTRY_SAMPLE_RATE"),
         )
 
     if app.config.get("SESSION_TYPE") and app.config.get("SESSION_REDIS"):
