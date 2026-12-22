@@ -20,7 +20,7 @@
         <form action="{{ url_for('main.we_are_getting_these_records_ready') }}" method="post" novalidate>
           {{ form.csrf_token }}
           <div class="tna-button-group">
-            {{ form.submit() }}
+            {{ form.submit(params={'classes':'tna-button--accent'}) }}
           </div>
         </form>
         {{ researchInvitation(
