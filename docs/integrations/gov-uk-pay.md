@@ -21,6 +21,8 @@ Both flows create a payment through the API, redirect the user to GOV.UK Pay, th
 
 The response must include `payment_id` and `_links.next_url.href`. The application stores the payment ID before redirecting the user to the returned URL. An unsuccessful creation or missing response fields directs the user to the payment-link-creation-failed page.
 
+The content security policy allows form submissions to the application and redirects to the GOV.UK Pay payment hosts `www.payments.service.gov.uk` and `card.payments.service.gov.uk`.
+
 ## Initial payment
 
 `app/main/routes/request_payment_routes.py` handles the initial payment through `/send-to-gov-uk-pay/`.

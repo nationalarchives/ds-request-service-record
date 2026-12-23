@@ -66,6 +66,11 @@ class Production(Features):
     CONTENT_SECURITY_POLICY = {  # noqa: RUF012
         "connect-src": os.environ.get("CSP_CONNECT_SRC", "").split(","),
         "font-src": os.environ.get("CSP_FONT_SRC", "").split(","),
+        "form-action": [
+            "'self'",
+            "https://www.payments.service.gov.uk",
+            "https://card.payments.service.gov.uk",
+        ],
         "frame-src": os.environ.get("CSP_FRAME_SRC", "").split(","),
         "img-src": os.environ.get("CSP_IMG_SRC", "").split(","),
         "media-src": os.environ.get("CSP_MEDIA_SRC", "").split(","),

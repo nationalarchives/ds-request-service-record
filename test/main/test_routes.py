@@ -36,6 +36,25 @@ class MainBlueprintTestCase(unittest.TestCase):
             '<h1 class="tna-heading-xl">Request a military service record</h1>', rv.text
         )
 
+    def test_homepage_security_policy_allows_form_submissions_and_payment_redirects(
+        self,
+    ):
+        response = self.client.get(f"{self.app.config['SERVICE_URL_PREFIX']}/")
+        directives = {
+            parts[0]: parts[1:]
+            for directive in response.headers["Content-Security-Policy"].split(";")
+            if (parts := directive.split())
+        }
+
+        self.assertEqual(
+            set(directives["form-action"]),
+            {
+                "'self'",
+                "https://www.payments.service.gov.uk",
+                "https://card.payments.service.gov.uk",
+            },
+        )
+
     def test_army_officer_routing_and_date_of_birth_back_link(self):
         self.app.config["WTF_CSRF_ENABLED"] = False
         prefix = self.app.config["SERVICE_URL_PREFIX"]
