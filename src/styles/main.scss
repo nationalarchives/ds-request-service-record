@@ -2,7 +2,6 @@
 @use "@nationalarchives/frontend/nationalarchives/tools/colour";
 @use "@nationalarchives/frontend/nationalarchives/tools/a11y";
 
-@forward "./notification-banner";
 @forward "./design-system-overrides";
 
 .form-separator {
