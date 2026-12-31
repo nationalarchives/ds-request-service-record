@@ -83,6 +83,12 @@ class Production(Features):
     CACHE_DIR: str = os.environ.get("CACHE_DIR", "/tmp")
     CACHE_REDIS_URL: str = os.environ.get("CACHE_REDIS_URL", "")
 
+    WAGTAIL_API_URL: str = os.environ.get("WAGTAIL_API_URL", "")
+    WAGTAIL_API_KEY: str = os.environ.get("WAGTAIL_API_KEY", "")
+    WAGTAIL_API_CACHE_TIMEOUT: int = int(
+        os.environ.get("WAGTAIL_API_CACHE_TIMEOUT", "900")
+    )
+
     GA4_ID: str = os.environ.get("GA4_ID", "")
 
     GOV_UK_PAY_API_KEY: str = os.environ.get("GOV_UK_PAY_API_KEY", "")
