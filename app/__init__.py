@@ -6,6 +6,7 @@ from flask import Flask, redirect
 from flask_session import Session
 from jinja2 import ChoiceLoader, PackageLoader
 from tna_frontend_jinja.wtforms.helpers import WTFormsHelpers
+from tna_utilities.content import tna_html
 from werkzeug.utils import import_string
 
 from app.lib.cache import cache
@@ -24,6 +25,7 @@ from app.lib.template_filters import (
     prepare_page_type_for_analytics_meta_tag,
     slugify,
 )
+from app.lib.wagtail_api import get_wagtail_api_notifications
 
 from .session_management import reset_outdated_session
 
@@ -115,12 +117,14 @@ def create_app(config_class):
     app.add_template_filter(inject_unique_survey_link)
     app.add_template_filter(prepare_page_title)
     app.add_template_filter(prepare_page_type_for_analytics_meta_tag)
+    app.add_template_filter(tna_html)
 
     @app.context_processor
     def context_processor():
         return {
             "cookie_preference": cookie_preference,
             "now_iso_8601": now_iso_8601,
+            "wagtail_notifications": get_wagtail_api_notifications(),
             "app_config": {
                 "ENVIRONMENT_NAME": app.config.get("ENVIRONMENT_NAME"),
                 "CONTAINER_IMAGE": app.config.get("CONTAINER_IMAGE"),
