@@ -95,6 +95,9 @@ In addition to the [base Docker image variables](https://github.com/nationalarch
 | `CACHE_DEFAULT_TIMEOUT`           | The number of seconds to cache pages for                                                         | production: `300`, staging: `60`, develop: `1`, test: `1` |
 | `CACHE_DIR`                       | Directory for storing cached responses when using `FileSystemCache`                              | `/tmp`                                                    |
 | `CACHE_REDIS_URL`                 | The connection string for Redis when using `CACHE_TYPE=RedisCache`                               | _none_                                                    |
+| `WAGTAIL_API_URL`                 | Base URL of the Wagtail API used to retrieve global notifications                                | _none_                                                    |
+| `WAGTAIL_API_KEY`                 | Optional API key for the Wagtail API                                                             | _none_                                                    |
+| `WAGTAIL_API_CACHE_TIMEOUT`       | Number of seconds to cache Wagtail notifications                                                 | `900`                                                     |
 | `GA4_ID`                          | The Google Analytics 4 ID                                                                        | _none_                                                    |
 | `GOV_UK_PAY_API_KEY`              | GOV.UK Pay API key                                                                               | _none_ (required for payments)                            |
 | `GOV_UK_PAY_API_URL`              | GOV.UK Pay create payment endpoint URL                                                           | _none_ (required for payments)                            |
@@ -120,3 +123,6 @@ In addition to the [base Docker image variables](https://github.com/nationalarch
 
 [^1] [Debugging in Flask](https://flask.palletsprojects.com/en/2.3.x/debugging/)
 [^2] [Tell Flask it is Behind a Proxy](https://flask.palletsprojects.com/en/stable/deploying/proxy_fix/)
+
+Wagtail API failures are logged and retried after 30 seconds; pages remain
+available without the notification while the API is unavailable.
