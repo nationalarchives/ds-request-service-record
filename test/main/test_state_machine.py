@@ -25,6 +25,10 @@ def app_context():
         yield
 
 
+def get_current_state_id(state_machine):
+    return next(iter(state_machine.configuration)).id
+
+
 def test_all_states_have_the_expected_suffix():
     sm = RoutingStateMachine()
     for state in sm.states:
@@ -43,14 +47,14 @@ def test_all_events_have_the_expected_suffix():
 
 def test_initial_state_has_no_route():
     sm = RoutingStateMachine()
-    assert sm.current_state.id == "initial"
+    assert get_current_state_id(sm) == "initial"
     assert sm.route_for_current_state is None
 
 
 def test_continue_from_start_form_sets_route():
     sm = RoutingStateMachine()
     sm.continue_from_start_form()
-    assert sm.current_state.id == "how_we_process_requests_form"
+    assert get_current_state_id(sm) == "how_we_process_requests_form"
     assert (
         sm.route_for_current_state == MultiPageFormRoutes.HOW_WE_PROCESS_REQUESTS.value
     )
@@ -59,7 +63,7 @@ def test_continue_from_start_form_sets_route():
 def test_continue_from_before_you_start_sets_route():
     sm = RoutingStateMachine()
     sm.continue_from_before_you_start_form()
-    assert sm.current_state.id == "you_may_want_to_check_ancestry_page"
+    assert get_current_state_id(sm) == "you_may_want_to_check_ancestry_page"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.YOU_MAY_WANT_TO_CHECK_ANCESTRY.value
@@ -69,14 +73,14 @@ def test_continue_from_before_you_start_sets_route():
 def test_continue_from_providing_a_proof_of_death_sets_route():
     sm = RoutingStateMachine()
     sm.continue_from_providing_a_proof_of_death_form()
-    assert sm.current_state.id == "before_you_start_form"
+    assert get_current_state_id(sm) == "before_you_start_form"
     assert sm.route_for_current_state == MultiPageFormRoutes.BEFORE_YOU_START.value
 
 
 def test_continue_from_are_you_sure_you_want_to_cancel_sets_route():
     sm = RoutingStateMachine()
     sm.continue_from_are_you_sure_you_want_to_cancel_form()
-    assert sm.current_state.id == "you_have_cancelled_your_request_page"
+    assert get_current_state_id(sm) == "you_have_cancelled_your_request_page"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.YOU_HAVE_CANCELLED_YOUR_REQUEST.value
@@ -86,7 +90,7 @@ def test_continue_from_are_you_sure_you_want_to_cancel_sets_route():
 def test_continue_from_you_may_want_to_check_ancestry_sets_route():
     sm = RoutingStateMachine()
     sm.continue_from_you_may_want_to_check_ancestry_form()
-    assert sm.current_state.id == "service_person_alive_form"
+    assert get_current_state_id(sm) == "service_person_alive_form"
     assert (
         sm.route_for_current_state == MultiPageFormRoutes.IS_SERVICE_PERSON_ALIVE.value
     )
@@ -115,7 +119,7 @@ def test_continue_from_service_person_alive_form_routes_by_condition(
     sm.continue_from_service_person_alive_form(
         form=make_form(is_service_person_alive=answer)
     )
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
@@ -159,14 +163,14 @@ def test_continue_from_service_branch_form_routes_by_condition(
 ):
     sm = RoutingStateMachine()
     sm.continue_from_service_branch_form(form=make_form(service_branch=answer))
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
 def test_continue_from_we_are_getting_these_records_ready():
     sm = RoutingStateMachine()
     sm.continue_from_we_are_getting_these_records_ready_form()
-    assert sm.current_state.id == "are_you_sure_you_want_to_cancel_form"
+    assert get_current_state_id(sm) == "are_you_sure_you_want_to_cancel_form"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.ARE_YOU_SURE_YOU_WANT_TO_CANCEL.value
@@ -176,7 +180,7 @@ def test_continue_from_we_are_getting_these_records_ready():
 def test_continue_from_we_are_unlikely_to_locate_this_record():
     sm = RoutingStateMachine()
     sm.continue_from_we_are_unlikely_to_locate_this_record_form()
-    assert sm.current_state.id == "are_you_sure_you_want_to_cancel_form"
+    assert get_current_state_id(sm) == "are_you_sure_you_want_to_cancel_form"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.ARE_YOU_SURE_YOU_WANT_TO_CANCEL.value
@@ -269,7 +273,7 @@ def test_continue_from_were_they_a_commissioned_officer_form_routes_by_condition
             service_branch=service_branch, were_they_a_commissioned_officer=was_officer
         )
     )
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
@@ -278,7 +282,7 @@ def test_continue_from_we_may_hold_this_record():
     sm.continue_from_we_may_hold_this_record_form(
         form=make_form(we_may_hold_this_record=None)
     )
-    assert sm.current_state.id == "what_was_their_date_of_birth_form"
+    assert get_current_state_id(sm) == "what_was_their_date_of_birth_form"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.WHAT_WAS_THEIR_DATE_OF_BIRTH.value
@@ -290,7 +294,7 @@ def test_continue_from_we_are_unlikely_to_hold_officer_records():
     sm.continue_from_we_are_unlikely_to_hold_officer_records_form(
         form=make_form(we_are_unlikely_to_hold_officer_records=None)
     )
-    assert sm.current_state.id == "what_was_their_date_of_birth_form"
+    assert get_current_state_id(sm) == "what_was_their_date_of_birth_form"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.WHAT_WAS_THEIR_DATE_OF_BIRTH.value
@@ -331,7 +335,7 @@ def test_continue_from_what_was_their_date_of_birth_form(
     sm.continue_from_what_was_their_date_of_birth_form(
         form=make_form(date_of_birth=date_of_birth)
     )
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
@@ -357,7 +361,7 @@ def test_continue_from_provide_a_proof_of_death(
     sm.continue_from_provide_a_proof_of_death_form(
         form=make_form(do_you_have_a_proof_of_death=has_proof_of_death)
     )
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
@@ -385,14 +389,14 @@ def test_continue_from_are_you_sure_you_want_to_proceed_without_proof_of_death(
             are_you_sure_you_want_to_proceed_without_proof_of_death=selection
         )
     )
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
 def test_continue_from_we_do_not_have_records_for_people_born_after_form():
     sm = RoutingStateMachine()
     sm.continue_from_we_do_not_have_records_for_people_born_after_form()
-    assert sm.current_state.id == "are_you_sure_you_want_to_cancel_form"
+    assert get_current_state_id(sm) == "are_you_sure_you_want_to_cancel_form"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.ARE_YOU_SURE_YOU_WANT_TO_CANCEL.value
@@ -409,7 +413,7 @@ def test_continue_from_upload_a_proof_of_death_where_upload_proof_of_death_retur
     sm.continue_from_upload_a_proof_of_death_form(
         form=make_form(proof_of_death="an-uploaded-file-object")
     )
-    assert sm.current_state.id == "unable_to_upload_proof_of_death_form"
+    assert get_current_state_id(sm) == "unable_to_upload_proof_of_death_form"
     assert sm.route_for_current_state == "main.unable_to_upload_proof_of_death"
     mock_upload.assert_called_once_with(file="an-uploaded-file-object")
 
@@ -427,7 +431,7 @@ def test_continue_from_upload_a_proof_of_death_where_upload_proof_of_death_retur
     sm.continue_from_upload_a_proof_of_death_form(
         form=make_form(proof_of_death="an-uploaded-file-object")
     )
-    assert sm.current_state.id == "your_contact_details_form"
+    assert get_current_state_id(sm) == "your_contact_details_form"
     assert sm.route_for_current_state == "main.your_contact_details"
     mock_upload.assert_called_once_with(file="an-uploaded-file-object")
 
@@ -438,7 +442,7 @@ def test_continue_from_upload_a_proof_of_death_where_upload_proof_of_death_retur
 def test_continue_from_upload_a_proof_of_death_where_proof_of_death_is_not_provided():
     sm = RoutingStateMachine()
     sm.continue_from_upload_a_proof_of_death_form(form=make_form(proof_of_death=None))
-    assert sm.current_state.id == "your_contact_details_form"
+    assert get_current_state_id(sm) == "your_contact_details_form"
     assert sm.route_for_current_state == "main.your_contact_details"
 
 
@@ -447,7 +451,7 @@ def test_continue_from_service_person_details():
     sm.continue_from_service_person_details_form(
         form=make_form(service_person_details=None)
     )
-    assert sm.current_state.id == "have_you_previously_made_a_request_form"
+    assert get_current_state_id(sm) == "have_you_previously_made_a_request_form"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.HAVE_YOU_PREVIOUSLY_MADE_A_REQUEST.value
@@ -528,7 +532,7 @@ def test_continue_from_have_you_previously_made_a_request_routes_by_condition(
         )
     )
 
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
@@ -560,7 +564,7 @@ def test_continue_from_your_contact_details(
             submit=None,
         )
     )
-    assert sm.current_state.id == current_state_id
+    assert get_current_state_id(sm) == current_state_id
     assert sm.route_for_current_state == route_for_current_state
 
 
@@ -578,7 +582,7 @@ def test_continue_from_what_is_your_address():
             submit=None,
         )
     )
-    assert sm.current_state.id == "your_order_summary_form"
+    assert get_current_state_id(sm) == "your_order_summary_form"
     assert sm.route_for_current_state == MultiPageFormRoutes.YOUR_ORDER_SUMMARY.value
 
 
@@ -643,28 +647,28 @@ def test_continue_from_order_type_routes_by_proof_of_death_requirement(
 
         getattr(sm, event_name)(form=make_form(**form_kwargs))
 
-    assert sm.current_state.id == expected_state
+    assert get_current_state_id(sm) == expected_state
     assert sm.route_for_current_state == expected_route
 
 
 def test_continue_from_your_order_summary():
     sm = RoutingStateMachine()
     sm.continue_from_your_order_summary_form(form=make_form(submit=None))
-    assert sm.current_state.id == "gov_uk_pay_redirect"
+    assert get_current_state_id(sm) == "gov_uk_pay_redirect"
     assert sm.route_for_current_state == MultiPageFormRoutes.SEND_TO_GOV_UK_PAY.value
 
 
 def test_continue_from_gov_uk_pay():
     sm = RoutingStateMachine()
     sm.continue_on_return_from_gov_uk_redirect()
-    assert sm.current_state.id == "request_submitted_page"
+    assert get_current_state_id(sm) == "request_submitted_page"
     assert sm.route_for_current_state == MultiPageFormRoutes.REQUEST_SUBMITTED.value
 
 
 def test_continue_from_payment_incomplete_page():
     sm = RoutingStateMachine()
     sm.continue_from_payment_incomplete_page()
-    assert sm.current_state.id == "your_order_summary_form"
+    assert get_current_state_id(sm) == "your_order_summary_form"
     assert sm.route_for_current_state == MultiPageFormRoutes.YOUR_ORDER_SUMMARY.value
 
 
@@ -677,14 +681,14 @@ def test_initial_state_to_continue_to_payment_page():
     sm = RoutingStateMachine()
     session["payment_status"] = NEW_STATUS
     sm.continue_from_initial_second_payment_link()
-    assert sm.current_state.id == "complete_your_payment_page"
+    assert get_current_state_id(sm) == "complete_your_payment_page"
     assert sm.route_for_current_state == MultiPageFormRoutes.COMPLETE_PAYMENT.value
 
 
 def test_continue_from_complete_your_payment_page():
     sm = RoutingStateMachine()
     sm.continue_from_complete_your_payment_page(form=make_form(submit=None))
-    assert sm.current_state.id == "gov_uk_pay_second_payment_redirect"
+    assert get_current_state_id(sm) == "gov_uk_pay_second_payment_redirect"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.SEND_TO_GOV_UK_PAY_SECOND_PAYMENT.value
@@ -695,10 +699,10 @@ def test_continue_to_complete_your_payment_page_from_initial(app_context):
     sm = RoutingStateMachine()
     session["payment_status"] = NEW_STATUS
     sm.continue_from_initial_second_payment_link()
-    assert sm.current_state.id == "complete_your_payment_page"
+    assert get_current_state_id(sm) == "complete_your_payment_page"
     assert sm.route_for_current_state == MultiPageFormRoutes.COMPLETE_PAYMENT.value
     sm.continue_from_complete_your_payment_page(form=make_form(submit=None))
-    assert sm.current_state.id == "gov_uk_pay_second_payment_redirect"
+    assert get_current_state_id(sm) == "gov_uk_pay_second_payment_redirect"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.SEND_TO_GOV_UK_PAY_SECOND_PAYMENT.value
@@ -709,7 +713,7 @@ def test_continue_to_already_received_payment_from_initial_via_paid_status(app_c
     sm = RoutingStateMachine()
     session["payment_status"] = PAID_STATUS
     sm.continue_from_initial_second_payment_link()
-    assert sm.current_state.id == "payment_already_received_page"
+    assert get_current_state_id(sm) == "payment_already_received_page"
     assert (
         sm.route_for_current_state == MultiPageFormRoutes.PAYMENT_ALREADY_RECEIVED.value
     )
@@ -719,7 +723,7 @@ def test_continue_to_already_received_payment_from_initial_via_sent_status(app_c
     sm = RoutingStateMachine()
     session["payment_status"] = SENT_STATUS
     sm.continue_from_initial_second_payment_link()
-    assert sm.current_state.id == "payment_already_received_page"
+    assert get_current_state_id(sm) == "payment_already_received_page"
     assert (
         sm.route_for_current_state == MultiPageFormRoutes.PAYMENT_ALREADY_RECEIVED.value
     )
@@ -729,7 +733,7 @@ def test_continue_to_expired_payment_from_initial(app_context):
     sm = RoutingStateMachine()
     session["payment_status"] = EXPIRED_STATUS
     sm.continue_from_initial_second_payment_link()
-    assert sm.current_state.id == "second_payment_link_expired_page"
+    assert get_current_state_id(sm) == "second_payment_link_expired_page"
     assert sm.route_for_current_state == MultiPageFormRoutes.LINK_EXPIRED.value
 
 
@@ -738,7 +742,7 @@ def test_continue_to_not_valid_payment_link_from_initial(app_context):
     # no payment attached -> should be treated as invalid link
     session["payment_status"] = None
     sm.continue_from_initial_second_payment_link()
-    assert sm.current_state.id == "not_valid_payment_link_page"
+    assert get_current_state_id(sm) == "not_valid_payment_link_page"
     assert (
         sm.route_for_current_state
         == MultiPageFormRoutes.NOT_A_VALID_SECOND_PAYMENT_LINK.value
@@ -750,7 +754,7 @@ def test_continue_from_sorry_you_will_have_to_start_again():
     sm.continue_from_sorry_you_will_have_to_start_again_form(
         form=make_form(submit=None)
     )
-    assert sm.current_state.id == "service_start_page"
+    assert get_current_state_id(sm) == "service_start_page"
     assert sm.route_for_current_state == MultiPageFormRoutes.JOURNEY_START.value
 
 
@@ -877,5 +881,5 @@ def test_is_full_record_check_order(value, expected):
 def test_continue_from_unable_to_upload_proof_of_death_form():
     sm = RoutingStateMachine()
     sm.continue_from_unable_to_upload_proof_of_death_form()
-    assert sm.current_state.id == "your_contact_details_form"
+    assert get_current_state_id(sm) == "your_contact_details_form"
     assert sm.route_for_current_state == "main.your_contact_details"

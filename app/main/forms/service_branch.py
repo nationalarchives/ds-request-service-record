@@ -7,6 +7,7 @@ from wtforms import (
     RadioField,
     SubmitField,
 )
+from wtforms.fields.choices import SelectChoice
 from wtforms.validators import InputRequired
 
 from app.constants import ServiceBranches
@@ -19,7 +20,8 @@ class ServiceBranch(FlaskForm):
     service_branch = RadioField(
         get_field_content(content, "service_branch", "legend"),
         choices=[
-            (name, member.value) for name, member in ServiceBranches.__members__.items()
+            SelectChoice(name, member.value)
+            for name, member in ServiceBranches.__members__.items()
         ],
         validators=[
             InputRequired(

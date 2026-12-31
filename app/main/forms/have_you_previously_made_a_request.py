@@ -10,6 +10,7 @@ from wtforms import (
     StringField,
     SubmitField,
 )
+from wtforms.fields.choices import SelectChoice
 from wtforms.validators import InputRequired, Length
 
 from app.constants import FIELD_LENGTH_LIMITS
@@ -29,19 +30,19 @@ class HaveYouPreviouslyMadeARequest(FlaskForm):
     have_you_previously_made_a_request = RadioField(
         get_field_content(content, "have_you_previously_made_a_request", "label"),
         choices=[
-            (
+            SelectChoice(
                 "yes_mod",
                 get_field_content(
                     content, "have_you_previously_made_a_request", "options"
                 )["yes_mod"],
             ),
-            (
+            SelectChoice(
                 "yes_tna",
                 get_field_content(
                     content, "have_you_previously_made_a_request", "options"
                 )["yes_tna"],
             ),
-            (
+            SelectChoice(
                 "no",
                 get_field_content(
                     content, "have_you_previously_made_a_request", "options"

@@ -13,6 +13,7 @@ from wtforms import (
     SubmitField,
     TextAreaField,
 )
+from wtforms.fields.choices import SelectChoice
 from wtforms.validators import InputRequired, Length, Optional
 
 from app.constants import FIELD_LENGTH_LIMITS
@@ -92,7 +93,11 @@ class ServicePersonDetails(FlaskForm):
 
     died_in_service = RadioField(
         get_field_content(content, "died_in_service", "label"),
-        choices=[("yes", "Yes"), ("no", "No"), ("dont_know", "I do not know")],
+        choices=[
+            SelectChoice("yes", "Yes"),
+            SelectChoice("no", "No"),
+            SelectChoice("dont_know", "I do not know"),
+        ],
         validators=[],
         widget=TnaRadiosWidget(),
         validate_choice=False,
